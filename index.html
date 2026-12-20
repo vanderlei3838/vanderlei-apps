@@ -9,6 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" as="image" href="assets/cartaz.jpg">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#050b24;--bg2:#0a1233;--card:#0d173f;--card2:#111e52;--line:#24347a;--txt:#f2f6ff;--mut:#a9bce8;--cyan:#00d4ff;--blue:#2f7bff;--violet:#8b5cff;--green:#22e58a;--wa:#25d366}
@@ -119,6 +120,18 @@ nav.abas button.ativa{color:var(--cyan);text-shadow:0 0 12px rgba(0,212,255,.8)}
 .selo svg{width:24px;height:24px;display:block;margin:0 auto 6px;color:var(--gold)}
 .btn-baixar{background:linear-gradient(90deg,#12c76a,#37ff9a 55%,#ffd21f);color:#10200a;box-shadow:0 0 24px rgba(55,255,154,.55);text-transform:uppercase;letter-spacing:.3px}
 @media(max-width:400px){.circulo{width:74px;height:74px}.circulo span{font-size:9.5px}.fone-centro{width:132px;height:264px}.hero h2{font-size:29px}}
+
+/* primeira tela: foto exata do cartaz */
+.cartaz{position:relative;margin:-16px -16px 0;line-height:0;background:#000}
+.cartaz img{width:100%;height:auto;display:block}
+.hotspot{position:absolute;background:transparent;border:0;padding:0;margin:0;cursor:pointer;border-radius:50%;-webkit-tap-highlight-color:transparent}
+.hotspot:active{background:rgba(255,255,255,.14)}
+.hotspot:focus-visible{outline:3px solid #00d4ff;outline-offset:-3px;background:rgba(0,212,255,.16)}
+.hotspot.instalar{border-radius:999px}
+.intro{padding:18px 2px 2px;text-align:center}
+.intro h1{font-size:26px;letter-spacing:.3px;background:linear-gradient(90deg,#37ff9a,#00d4ff,#ffd21f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro p{color:var(--mut);font-size:14.5px;margin:5px 0 14px;line-height:1.45}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -149,50 +162,25 @@ nav.abas button.ativa{color:var(--cyan);text-shadow:0 0 12px rgba(0,212,255,.8)}
 </defs></svg>
 
 <div class="wrap">
-<header class="top">
-  <img src="assets/icon-192.png" alt="Ícone Vanderlei Apps">
-  <div>
-    <h1>Vanderlei Apps</h1>
-    <p>Aplicativos personalizados com a cara do seu negócio<br>Claudio Vanderlei · Avaré/SP</p>
-  </div>
-</header>
-
 <section id="sec-inicio">
-  <div class="hero">
-    <h2>Seu negócio com <span class="neon">aplicativo próprio</span></h2>
-    <p class="tagline">Qualquer segmento • É só apertar e baixar, sem Play Store</p>
-    <div class="poster">
-      <div class="col-circulos">
-        <button type="button" class="circulo" data-modelo="marcenaria"><svg><use href="#i-serra"/></svg><span>Marcenaria</span></button>
-        <button type="button" class="circulo" data-modelo="assistencia"><svg><use href="#i-ferramenta"/></svg><span>Assistência Técnica de Celular</span></button>
-        <button type="button" class="circulo" data-modelo="comercio"><svg><use href="#i-pao"/></svg><span>Padaria</span></button>
-      </div>
-      <div class="fone-centro">
-        <div class="ilha"></div>
-        <div class="appnome">Seu Negócio</div>
-        <div class="appsub">Painel do seu aplicativo</div>
-        <div class="linha"><span>Pedidos de hoje</span><b>Novos</b></div>
-        <div class="linha"><span>Clientes</span><b>Organizados</b></div>
-        <div class="linha"><span>Agenda</span><b>Em dia</b></div>
-        <div class="linha"><span>Financeiro</span><b>No controle</b></div>
-        <div class="cta">Sua marca aqui</div>
-      </div>
-      <div class="col-circulos">
-        <button type="button" class="circulo" data-modelo="escola"><svg><use href="#i-livro"/></svg><span>Escola</span></button>
-        <button type="button" class="circulo" data-modelo="financas"><svg><use href="#i-wallet"/></svg><span>Finanças</span></button>
-        <button type="button" class="circulo" data-modelo="entregas"><svg><use href="#i-moto"/></svg><span>Motoqueiro</span></button>
-      </div>
-    </div>
-    <div class="selos">
-      <div class="selo"><svg><use href="#i-estrela"/></svg>Seu app com sua marca</div>
-      <div class="selo"><svg><use href="#i-raio"/></svg>Instalação rápida e direta</div>
-      <div class="selo"><svg><use href="#i-grafico"/></svg>Mais clientes, mais vendas</div>
-    </div>
-    <p class="sub">Eu crio o aplicativo do seu segmento com seu nome, suas cores e seu ícone. Seu cliente abre pelo link, instala no celular e pede direto no seu WhatsApp.</p>
+  <figure class="cartaz">
+    <img src="assets/cartaz.jpg" width="1500" height="1512" fetchpriority="high" alt="Cartaz: Seu negócio com aplicativo próprio. Qualquer segmento, é só apertar e baixar, sem Play Store. Celular no centro cercado pelos segmentos Marcenaria, Escola, Assistência Técnica de Celular, Finanças, Padaria e Motoqueiro.">
+    <button type="button" class="hotspot circulo-foto" data-modelo="marcenaria" aria-label="Ver modelo de aplicativo para marcenaria" style="left:11.5%;top:29%;width:17%;height:16.5%"></button>
+    <button type="button" class="hotspot circulo-foto" data-modelo="escola" aria-label="Ver modelo de aplicativo para escola" style="left:70.5%;top:29.8%;width:16%;height:15.7%"></button>
+    <button type="button" class="hotspot circulo-foto" data-modelo="assistencia" aria-label="Ver modelo de aplicativo para assistência técnica de celular" style="left:3.6%;top:47.5%;width:17.7%;height:18.5%"></button>
+    <button type="button" class="hotspot circulo-foto" data-modelo="financas" aria-label="Ver modelo de aplicativo para finanças" style="left:76.8%;top:46.8%;width:17%;height:17.2%"></button>
+    <button type="button" class="hotspot circulo-foto" data-modelo="comercio" aria-label="Ver modelo de aplicativo para padaria e comércio" style="left:10.5%;top:66.8%;width:17.3%;height:16.8%"></button>
+    <button type="button" class="hotspot circulo-foto" data-modelo="entregas" aria-label="Ver modelo de aplicativo para motoqueiro e entregas" style="left:69.6%;top:65%;width:17.9%;height:17.7%"></button>
+    <button type="button" class="hotspot instalar" id="btnInstalarFoto" aria-label="Instalar aplicativo direto no celular" style="left:26.7%;top:84%;width:45.3%;height:6.6%"></button>
+  </figure>
+  <div class="intro">
+    <h1>Vanderlei Apps</h1>
+    <p>Aplicativos personalizados com a cara do seu negócio<br>Claudio Vanderlei · Avaré/SP<br>Toque num segmento do cartaz para ver o modelo.</p>
     <button class="btn btn-baixar" id="btnInstalar" type="button"><svg><use href="#i-download"/></svg><span id="txtInstalar">Aperte e baixe direto no celular</span></button>
     <a class="btn btn-wa" id="ctaHero" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Orçamento sem compromisso no WhatsApp</a>
-    <p class="sub" id="ajudaInstalar" style="font-size:13.5px;margin:11px 0 0">Se o botão não abrir a instalação: toque nos três pontinhos do navegador e escolha “Instalar aplicativo”. Pelo link funciona igual, sem instalar.</p>
+    <p class="sub" id="ajudaInstalar" style="font-size:13.5px;margin:11px 0 0;color:var(--mut)">Se o botão não abrir a instalação: toque nos três pontinhos do navegador e escolha “Instalar aplicativo”. Pelo link funciona igual, sem instalar.</p>
   </div>
+
   <div class="benef">
     <div><svg><use href="#i-palette"/></svg><b>Sua cara:</b> nome, cores e ícone do seu negócio</div>
     <div><svg><use href="#i-phone"/></svg><b>Instala no celular</b> pelo link, sem Play Store</div>
@@ -396,7 +384,7 @@ function abrirDetalhe(id){
   detalhe.scrollTop = 0;
 }
 function fecharDetalhe(){ detalhe.classList.remove("aberto"); }
-Array.prototype.forEach.call(document.querySelectorAll(".circulo"), function(b){
+Array.prototype.forEach.call(document.querySelectorAll(".circulo, .circulo-foto"), function(b){
   b.addEventListener("click", function(){ abrirDetalhe(b.getAttribute("data-modelo")); });
 });
 document.getElementById("detalheFechar").addEventListener("click", fecharDetalhe);
@@ -429,7 +417,7 @@ window.addEventListener("appinstalled", function(){
   document.getElementById("txtInstalar").textContent = "Aplicativo instalado";
   toast("Vanderlei Apps instalado no seu celular.");
 });
-document.getElementById("btnInstalar").addEventListener("click", function(){
+function instalarApp(){
   if(promptInstalar){
     promptInstalar.prompt();
     promptInstalar.userChoice.then(function(){ promptInstalar = null; });
@@ -437,7 +425,9 @@ document.getElementById("btnInstalar").addEventListener("click", function(){
     toast("Use os três pontinhos do navegador: Instalar aplicativo.");
     document.getElementById("ajudaInstalar").scrollIntoView({behavior:"smooth"});
   }
-});
+}
+document.getElementById("btnInstalar").addEventListener("click", instalarApp);
+document.getElementById("btnInstalarFoto").addEventListener("click", instalarApp);
 if("serviceWorker" in navigator){
   window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
 }
