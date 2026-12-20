@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vanderlei Apps — Aplicativos personalizados com a cara do seu negócio</title>
+<meta name="description" content="Aplicativos personalizados para qualquer segmento, com nome, cores e ícone do cliente. Instala no celular pelo link. Claudio Vanderlei, Avaré/SP.">
+<meta name="theme-color" content="#050b24">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#050b24;--bg2:#0a1233;--card:#0d173f;--card2:#111e52;--line:#24347a;--txt:#f2f6ff;--mut:#a9bce8;--cyan:#00d4ff;--blue:#2f7bff;--violet:#8b5cff;--green:#22e58a;--wa:#25d366}
+body{font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:radial-gradient(900px 500px at 85% -5%,rgba(139,92,255,.35),transparent 60%),radial-gradient(800px 500px at -10% 20%,rgba(0,160,255,.28),transparent 60%),linear-gradient(180deg,#050b24,#070f2e 55%,#0a0a2e);color:var(--txt);min-height:100vh;padding-bottom:96px}
+a{color:var(--cyan)}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 8px}
+header.top{display:flex;align-items:center;gap:12px;padding:8px 2px 14px}
+header.top img{width:58px;height:58px;border-radius:16px;box-shadow:0 0 18px rgba(0,180,255,.55)}
+header.top h1{font-size:25px;letter-spacing:.3px;background:linear-gradient(90deg,#7ee7ff,#4d9bff,#b18cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+header.top p{color:var(--mut);font-size:13.5px;margin-top:2px}
+.hero{background:linear-gradient(160deg,rgba(0,140,255,.18),rgba(139,92,255,.16)),var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 18px;box-shadow:0 0 26px rgba(0,140,255,.25);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 34px,rgba(90,140,255,.07) 34px 35px),repeating-linear-gradient(90deg,transparent 0 34px,rgba(90,140,255,.07) 34px 35px);pointer-events:none}
+.hero h2{font-size:29px;line-height:1.18;position:relative}
+.hero h2 .neon{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{color:#d6e2ff;font-size:16px;line-height:1.5;margin:12px 0 18px;position:relative}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:16px;padding:17px 14px;font-size:17.5px;font-weight:800;color:#fff;text-decoration:none;cursor:pointer;position:relative}
+.btn svg{width:24px;height:24px;flex:none}
+.btn-wa{background:linear-gradient(90deg,#128c4b,var(--wa));box-shadow:0 0 20px rgba(37,211,102,.5)}
+.btn-neon{background:linear-gradient(90deg,var(--blue),var(--violet));box-shadow:0 0 20px rgba(90,120,255,.55)}
+.btn-ghost{background:rgba(20,36,92,.75);border:1px solid var(--cyan);color:#bdf0ff;box-shadow:0 0 14px rgba(0,212,255,.3)}
+.btn:active{transform:scale(.985)}
+.btn+.btn{margin-top:11px}
+.benef{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:16px}
+.benef div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 12px;font-size:14.5px;line-height:1.4;color:#dbe7ff}
+.benef svg{width:26px;height:26px;display:block;margin-bottom:8px;color:var(--cyan)}
+section.bloco{margin-top:26px}
+section.bloco>h2{font-size:22px;display:flex;align-items:center;gap:9px}
+section.bloco>h2 svg{width:26px;height:26px;color:var(--cyan)}
+section.bloco>p.lead{color:var(--mut);font-size:15px;line-height:1.5;margin:7px 0 14px}
+.busca{width:100%;padding:15px 16px;border-radius:15px;border:1px solid var(--line);background:var(--bg2);color:var(--txt);font-size:16px;outline:none;margin-bottom:14px}
+.busca:focus{border-color:var(--cyan);box-shadow:0 0 12px rgba(0,212,255,.4)}
+.modelos{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.modelo{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:14px 12px 13px;cursor:pointer;text-align:left;color:var(--txt);font-family:inherit;width:100%}
+.modelo:active{transform:scale(.98)}
+.modelo h3{font-size:16.5px;margin:11px 0 4px;line-height:1.25}
+.modelo p{color:var(--mut);font-size:13px;line-height:1.4}
+.modelo .ver{color:var(--cyan);font-weight:800;font-size:13.5px;margin-top:9px;display:block}
+/* previa desenhada de celular */
+.fone{width:118px;height:216px;margin:2px auto;border:3px solid #9fd8ff;border-radius:26px;background:#060d28;padding:9px 8px;box-shadow:0 0 16px rgba(0,170,255,.4);position:relative;overflow:hidden}
+.fone.grande{width:196px;height:356px;border-radius:36px;padding:14px 12px}
+.fone .ilha{width:44%;height:11px;background:#000;border:1px solid #2b4a8f;border-radius:8px;margin:0 auto 8px}
+.fone.grande .ilha{height:15px}
+.fone .appnome{font-weight:900;font-size:13px;text-align:center;line-height:1.2}
+.fone.grande .appnome{font-size:19px}
+.fone .appsub{font-size:9.5px;color:#b9cdf5;text-align:center;margin:2px 0 9px}
+.fone.grande .appsub{font-size:13px}
+.fone .linha{border-radius:9px;padding:6px 8px;font-size:10px;font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;gap:6px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14)}
+.fone.grande .linha{font-size:14.5px;padding:10px 11px;border-radius:12px;margin-bottom:9px}
+.fone .linha b{white-space:nowrap}
+.fone .cta{position:absolute;left:8px;right:8px;bottom:9px;border-radius:11px;text-align:center;font-weight:900;font-size:11.5px;padding:9px 4px;color:#fff}
+.fone.grande .cta{font-size:16px;padding:14px 6px;left:12px;right:12px;bottom:13px;border-radius:15px}
+.passos{display:grid;gap:11px}
+.passo{display:flex;gap:13px;background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px}
+.passo .num{flex:none;width:42px;height:42px;border-radius:14px;background:linear-gradient(140deg,var(--blue),var(--violet));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px;box-shadow:0 0 14px rgba(90,120,255,.55)}
+.passo h3{font-size:16.5px;margin-bottom:3px}
+.passo p{color:var(--mut);font-size:14.5px;line-height:1.5}
+.lista{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px 16px;margin-top:13px}
+.lista h3{font-size:16.5px;margin-bottom:9px;display:flex;gap:8px;align-items:center}
+.lista h3 svg{width:22px;height:22px;color:var(--cyan)}
+.lista li{list-style:none;color:#dbe7ff;font-size:15px;line-height:1.45;padding:6px 0 6px 27px;position:relative}
+.lista li:before{content:"✓";position:absolute;left:2px;color:var(--green);font-weight:900}
+.preco{background:linear-gradient(160deg,rgba(0,212,255,.16),rgba(139,92,255,.18)),var(--card);border:1.5px solid var(--cyan);border-radius:22px;padding:22px 18px;box-shadow:0 0 26px rgba(0,212,255,.35);text-align:center}
+.preco .rotulo{color:#bdf0ff;font-weight:800;letter-spacing:1.2px;font-size:13px;text-transform:uppercase}
+.preco .valor{font-size:44px;font-weight:900;margin:8px 0 2px;background:linear-gradient(90deg,#7ee7ff,#b18cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.preco .det{color:#d6e2ff;font-size:15.5px;line-height:1.55}
+.preco .mensal{font-size:21px;font-weight:900;margin-top:14px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px 16px;margin-bottom:10px}
+.faq summary{font-weight:800;font-size:15.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary:after{content:"›";color:var(--cyan);font-size:20px;line-height:1}
+.faq p{color:var(--mut);font-size:14.5px;line-height:1.55;margin-top:9px}
+.compartilhar{background:var(--bg2);border:1px dashed var(--line);border-radius:15px;padding:14px 15px;color:#dbe7ff;font-size:14.5px;line-height:1.55;word-break:break-word;margin-bottom:11px}
+footer{text-align:center;color:var(--mut);font-size:13.5px;line-height:1.6;padding:26px 10px 6px}
+nav.abas{position:fixed;left:0;right:0;bottom:0;background:rgba(6,12,36,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;z-index:40;padding-bottom:env(safe-area-inset-bottom)}
+nav.abas button{flex:1;background:none;border:0;color:var(--mut);font-family:inherit;font-size:11.5px;font-weight:700;padding:9px 2px 8px;cursor:pointer}
+nav.abas button svg{width:24px;height:24px;display:block;margin:0 auto 3px}
+nav.abas button.ativa{color:var(--cyan);text-shadow:0 0 12px rgba(0,212,255,.8)}
+.wa-flutua{position:fixed;right:16px;bottom:92px;width:62px;height:62px;border-radius:50%;background:linear-gradient(145deg,#128c4b,var(--wa));display:flex;align-items:center;justify-content:center;box-shadow:0 0 22px rgba(37,211,102,.65);z-index:41}
+.wa-flutua svg{width:34px;height:34px;color:#fff}
+.detalhe{position:fixed;inset:0;background:rgba(2,5,20,.82);backdrop-filter:blur(6px);z-index:60;display:none;overflow-y:auto;padding:18px 14px 30px}
+.detalhe.aberto{display:block}
+.detalhe .caixa{max-width:560px;margin:0 auto;background:linear-gradient(170deg,var(--card2),var(--card));border:1px solid var(--cyan);border-radius:24px;padding:20px 18px;box-shadow:0 0 30px rgba(0,212,255,.4)}
+.detalhe h2{font-size:23px;text-align:center;margin:12px 0 4px}
+.detalhe p.desc{color:var(--mut);text-align:center;font-size:15px;line-height:1.5;margin-bottom:14px}
+.fechar{width:100%;margin-top:11px;background:none;border:1px solid var(--line);color:#dbe7ff;border-radius:14px;padding:13px;font-size:15.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(20px);background:#0d2b18;border:1px solid var(--green);color:#d9ffe9;padding:13px 18px;border-radius:14px;font-weight:700;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:70;max-width:92vw;text-align:center}
+.toast.mostra{opacity:1;transform:translateX(-50%)}
+@media(max-width:380px){.modelos{grid-template-columns:1fr 1fr}.fone{width:104px;height:196px}.hero h2{font-size:25px}}
+
+:root{--gold:#ffd21f;--gold2:#ffb300}
+.hero{background:radial-gradient(420px 300px at 50% 38%,rgba(0,220,140,.22),transparent 65%),radial-gradient(500px 340px at 90% 0%,rgba(255,190,0,.16),transparent 60%),linear-gradient(165deg,#04140f,#061a33 55%,#0a1030);border-color:#1d7a5f;box-shadow:0 0 30px rgba(0,220,150,.28);text-align:center}
+.hero h2{font-size:34px;text-transform:uppercase;letter-spacing:.4px}
+.hero h2 .neon{background:linear-gradient(90deg,#37ff9a,#00d4ff,#ffd21f);-webkit-background-clip:text;background-clip:text}
+.hero .tagline{color:#ffe9a8;font-weight:800;font-size:15.5px;margin-top:10px;position:relative}
+.poster{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;margin:20px 0 6px;position:relative}
+.col-circulos{display:grid;gap:14px;justify-items:center}
+.circulo{width:86px;height:86px;border-radius:50%;border:2.5px solid var(--gold);background:radial-gradient(circle at 35% 30%,rgba(0,212,255,.35),rgba(4,20,40,.92) 70%);color:#fff;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px;box-shadow:0 0 16px rgba(255,210,31,.45)}
+.circulo svg{width:30px;height:30px;color:#37ff9a}
+.circulo span{font-size:10.5px;font-weight:800;line-height:1.15;text-align:center}
+.circulo:active{transform:scale(.95)}
+.fone-centro{width:150px;height:292px;border:3.5px solid #ffe27a;border-radius:32px;background:linear-gradient(180deg,#06231c,#061a33);padding:12px 10px;box-shadow:0 0 26px rgba(255,210,31,.5),0 0 40px rgba(0,220,150,.35);position:relative;overflow:hidden;margin:0 auto}
+.fone-centro .ilha{width:44%;height:12px;background:#000;border:1px solid #2b7a5f;border-radius:8px;margin:0 auto 10px}
+.fone-centro .appnome{font-weight:900;font-size:16px;color:#37ff9a;text-align:center}
+.fone-centro .appsub{font-size:11px;color:#cfe8ff;text-align:center;margin:2px 0 11px}
+.fone-centro .linha{border-radius:10px;padding:8px 9px;font-size:11.5px;font-weight:700;margin-bottom:7px;display:flex;justify-content:space-between;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);text-align:left}
+.fone-centro .cta{position:absolute;left:10px;right:10px;bottom:11px;border-radius:13px;text-align:center;font-weight:900;font-size:13px;padding:12px 4px;color:#1a1400;background:linear-gradient(90deg,#37ff9a,#ffd21f)}
+.selos{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0 4px;position:relative}
+.selo{border:1.5px solid var(--gold);border-radius:15px;padding:11px 6px;font-size:12.5px;font-weight:800;line-height:1.3;color:#ffeec2;background:rgba(40,30,0,.35)}
+.selo svg{width:24px;height:24px;display:block;margin:0 auto 6px;color:var(--gold)}
+.btn-baixar{background:linear-gradient(90deg,#12c76a,#37ff9a 55%,#ffd21f);color:#10200a;box-shadow:0 0 24px rgba(55,255,154,.55);text-transform:uppercase;letter-spacing:.3px}
+@media(max-width:400px){.circulo{width:74px;height:74px}.circulo span{font-size:9.5px}.fone-centro{width:132px;height:264px}.hero h2{font-size:29px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 19h16"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol>
+<symbol id="i-steps" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h5v-5h5v-5h6"/><circle cx="20" cy="6" r="2.4"/></symbol>
+<symbol id="i-price" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9z"/><circle cx="8" cy="8" r="1.8"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14.5h4.5"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.4" fill="currentColor"/><circle cx="12" cy="7.5" r="1.4" fill="currentColor"/><circle cx="16" cy="10" r="1.4" fill="currentColor"/><path d="M12 21c4 0 3-4 6-4"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="3"/><path d="M10.5 5h3"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 20c.7-3.4 3.1-5 6.2-5s5.5 1.6 6.2 5"/><path d="M16 5.2a3.4 3.4 0 0 1 0 6M18.6 15.4c1.4.8 2.3 2.3 2.7 4.6"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h13v3"/><path d="M3 7v11a2 2 0 0 0 2 2h16v-9H6a3 3 0 0 1-3-3z"/><circle cx="16.5" cy="15.5" r="1.3" fill="currentColor"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7 7.1L13 18.1"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8 21 3z"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M9.6 9.4A2.5 2.5 0 1 1 12 12v1.2"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/></symbol>
+<symbol id="i-serra" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="10" cy="10" r="6.5"/><circle cx="10" cy="10" r="1.6" fill="currentColor"/><path d="M14.5 14.5 21 21M10 3.5v2M10 14.5v2M3.5 10h2M14.5 10h2"/></symbol>
+<symbol id="i-livro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4a2 2 0 0 1 2-2h14v18H6a2 2 0 0 0-2 2V4z"/><path d="M4 20a2 2 0 0 1 2-2h14"/></symbol>
+<symbol id="i-ferramenta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4.2 4.2 0 0 1 5.6-4L17.6 5l2.4 2.4 2.5-2.5a4.2 4.2 0 0 1-5.5 5.6L8 19.4a2.1 2.1 0 0 1-3-3l9-9.9z"/></symbol>
+<symbol id="i-pao" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 5.5 0 1 1 16 0c0 2-1 3-1 5v4H5v-4c0-2-1-3-1-5z"/><path d="M8.5 8.5l2 2M13 7.5l2 2"/></symbol>
+<symbol id="i-moto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="3.4"/><circle cx="18.5" cy="17" r="3.4"/><path d="M5.5 17 9 10h4l2.5 7M13 10l2-4h3M9 10H6.5L5 6.5H3"/></symbol>
+<symbol id="i-estrela" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></symbol>
+<symbol id="i-raio" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></symbol>
+<symbol id="i-grafico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 16l5-6 4 3 5-8"/></symbol>
+</defs></svg>
+
+<div class="wrap">
+<header class="top">
+  <img src="assets/icon-192.png" alt="Ícone Vanderlei Apps">
+  <div>
+    <h1>Vanderlei Apps</h1>
+    <p>Aplicativos personalizados com a cara do seu negócio<br>Claudio Vanderlei · Avaré/SP</p>
+  </div>
+</header>
+
+<section id="sec-inicio">
+  <div class="hero">
+    <h2>Seu negócio com <span class="neon">aplicativo próprio</span></h2>
+    <p class="tagline">Qualquer segmento • É só apertar e baixar, sem Play Store</p>
+    <div class="poster">
+      <div class="col-circulos">
+        <button type="button" class="circulo" data-modelo="marcenaria"><svg><use href="#i-serra"/></svg><span>Marcenaria</span></button>
+        <button type="button" class="circulo" data-modelo="assistencia"><svg><use href="#i-ferramenta"/></svg><span>Assistência Técnica de Celular</span></button>
+        <button type="button" class="circulo" data-modelo="comercio"><svg><use href="#i-pao"/></svg><span>Padaria</span></button>
+      </div>
+      <div class="fone-centro">
+        <div class="ilha"></div>
+        <div class="appnome">Seu Negócio</div>
+        <div class="appsub">Painel do seu aplicativo</div>
+        <div class="linha"><span>Pedidos de hoje</span><b>Novos</b></div>
+        <div class="linha"><span>Clientes</span><b>Organizados</b></div>
+        <div class="linha"><span>Agenda</span><b>Em dia</b></div>
+        <div class="linha"><span>Financeiro</span><b>No controle</b></div>
+        <div class="cta">Sua marca aqui</div>
+      </div>
+      <div class="col-circulos">
+        <button type="button" class="circulo" data-modelo="escola"><svg><use href="#i-livro"/></svg><span>Escola</span></button>
+        <button type="button" class="circulo" data-modelo="financas"><svg><use href="#i-wallet"/></svg><span>Finanças</span></button>
+        <button type="button" class="circulo" data-modelo="entregas"><svg><use href="#i-moto"/></svg><span>Motoqueiro</span></button>
+      </div>
+    </div>
+    <div class="selos">
+      <div class="selo"><svg><use href="#i-estrela"/></svg>Seu app com sua marca</div>
+      <div class="selo"><svg><use href="#i-raio"/></svg>Instalação rápida e direta</div>
+      <div class="selo"><svg><use href="#i-grafico"/></svg>Mais clientes, mais vendas</div>
+    </div>
+    <p class="sub">Eu crio o aplicativo do seu segmento com seu nome, suas cores e seu ícone. Seu cliente abre pelo link, instala no celular e pede direto no seu WhatsApp.</p>
+    <button class="btn btn-baixar" id="btnInstalar" type="button"><svg><use href="#i-download"/></svg><span id="txtInstalar">Aperte e baixe direto no celular</span></button>
+    <a class="btn btn-wa" id="ctaHero" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Orçamento sem compromisso no WhatsApp</a>
+    <p class="sub" id="ajudaInstalar" style="font-size:13.5px;margin:11px 0 0">Se o botão não abrir a instalação: toque nos três pontinhos do navegador e escolha “Instalar aplicativo”. Pelo link funciona igual, sem instalar.</p>
+  </div>
+  <div class="benef">
+    <div><svg><use href="#i-palette"/></svg><b>Sua cara:</b> nome, cores e ícone do seu negócio</div>
+    <div><svg><use href="#i-phone"/></svg><b>Instala no celular</b> pelo link, sem Play Store</div>
+    <div><svg><use href="#i-users"/></svg>Clientes, pedidos, orçamentos e agenda</div>
+    <div><svg><use href="#i-wallet"/></svg>Financeiro e WhatsApp integrado</div>
+  </div>
+</section>
+
+<section class="bloco" id="sec-modelos">
+  <h2><svg><use href="#i-grid"/></svg>Modelos por segmento</h2>
+  <p class="lead">Prévias de demonstração. O seu é feito com seu nome, suas cores e o que o seu negócio precisa. Toque num modelo para ver maior.</p>
+  <input class="busca" id="busca" type="search" placeholder="Buscar segmento: padaria, oficina, escola..." aria-label="Buscar segmento">
+  <div class="modelos" id="gradeModelos"></div>
+  <p class="lead" id="semModelo" style="display:none;margin-top:14px">Não achou seu segmento? Eu faço sob medida para qualquer um. Chama no WhatsApp e me conta o que você precisa.</p>
+</section>
+
+<section class="bloco" id="sec-como">
+  <h2><svg><use href="#i-steps"/></svg>Como funciona</h2>
+  <p class="lead">Do primeiro papo até o aplicativo no celular do seu cliente, sem complicação.</p>
+  <div class="passos">
+    <div class="passo"><div class="num">1</div><div><h3>Conversa no WhatsApp</h3><p>Você me conta seu segmento e o que precisa: vender, agendar, controlar pedidos, clientes ou financeiro.</p></div></div>
+    <div class="passo"><div class="num">2</div><div><h3>Modelo com a sua cara</h3><p>Eu monto o aplicativo com seu nome, suas cores, seu ícone e as seções do seu negócio.</p></div></div>
+    <div class="passo"><div class="num">3</div><div><h3>Você aprova</h3><p>Você vê funcionando no seu celular e pede os ajustes antes da entrega.</p></div></div>
+    <div class="passo"><div class="num">4</div><div><h3>Entrega com link instalável</h3><p>Você recebe o link para mandar para os clientes: tocar, instalar e usar. Prazo combinado no orçamento.</p></div></div>
+    <div class="passo"><div class="num">5</div><div><h3>Suporte mensal</h3><p>Manutenção, suporte e pequenas alterações combinadas, para o aplicativo continuar redondo.</p></div></div>
+  </div>
+  <div class="lista">
+    <h3><svg><use href="#i-check"/></svg>O que está incluído</h3>
+    <ul>
+      <li>Aplicativo completo do seu segmento, com suas cores e ícone</li>
+      <li>Link público instalável no celular do cliente</li>
+      <li>Botões de WhatsApp com mensagem pronta</li>
+      <li>Clientes, pedidos/orçamentos, agenda e financeiro conforme o segmento</li>
+      <li>Funciona pelo link e, depois de instalado, também sem internet nas telas principais</li>
+    </ul>
+  </div>
+  <div class="lista">
+    <h3><svg><use href="#i-send"/></svg>O que você precisa me mandar</h3>
+    <ul>
+      <li>Nome do negócio e segmento</li>
+      <li>Logo, se tiver (se não tiver, eu crio o ícone)</li>
+      <li>Cores que você gosta</li>
+      <li>WhatsApp de atendimento</li>
+      <li>Produtos ou serviços que você oferece</li>
+    </ul>
+  </div>
+</section>
+
+<section class="bloco" id="sec-preco">
+  <h2><svg><use href="#i-chat"/></svg>Orçamento sem compromisso</h2>
+  <p class="lead">Sem tabela e sem surpresa: primeiro você vê o aplicativo funcionando.</p>
+  <div class="preco">
+    <div class="rotulo">Como o valor é combinado</div>
+    <p class="det" style="font-size:17px;margin-top:10px">O valor é conversado <b>pessoalmente</b>, depois que você <b>ver e mexer no aplicativo</b> feito para o seu negócio. Você só decide depois de aprovar o que viu.</p>
+    <p class="det" style="margin-top:10px">Inclui aplicativo completo com sua marca, link instalável, suporte e pequenas alterações combinadas. Sem comissão por pedido: o que você vender é seu.</p>
+    <a class="btn btn-wa" id="ctaPreco" href="#" target="_blank" rel="noopener" style="margin-top:17px"><svg><use href="#i-wa"/></svg>Pedir orçamento no WhatsApp</a>
+  </div>
+</section>
+
+<section class="bloco faq" id="sec-faq">
+  <h2><svg><use href="#i-help"/></svg>Perguntas frequentes</h2>
+  <p class="lead">O que todo mundo pergunta antes de fechar.</p>
+  <details><summary>Precisa estar na Play Store?</summary><p>Não. O aplicativo instala direto pelo link, com ícone na tela inicial do celular, igual a um aplicativo comum — sem espera de aprovação de loja.</p></details>
+  <details><summary>Funciona no iPhone e no Android?</summary><p>Funciona nos dois pelo link. No Android instala com um toque no botão; no iPhone, pelo Safari, em Compartilhar → Adicionar à Tela de Início.</p></details>
+  <details><summary>Os dados ficam onde?</summary><p>Os dados de gestão (clientes, pedidos, financeiro) ficam salvos no aparelho de quem usa o aplicativo, com opção de backup nos ajustes. Pedidos e orçamentos chegam organizados no seu WhatsApp.</p></details>
+  <details><summary>Posso mudar nome e cores?</summary><p>Pode. O aplicativo nasce com a sua cara e os ajustes de nome, cores e textos são combinados comigo no suporte mensal.</p></details>
+  <details><summary>Quanto tempo leva?</summary><p>O prazo é combinado no orçamento, conforme o tamanho do aplicativo do seu segmento. Você aprova vendo funcionando no seu celular antes da entrega final.</p></details>
+  <details><summary>Serve para o meu segmento?</summary><p>Serve. Comércio, assistência, oficina, escola, entregas, beleza, finanças e qualquer outro: o aplicativo é montado sob medida para o que o seu negócio faz.</p></details>
+</section>
+
+<section class="bloco" id="sec-contato">
+  <h2><svg><use href="#i-chat"/></svg>Bora fazer o seu?</h2>
+  <p class="lead">Me chama no WhatsApp, me conta seu segmento e eu te mostro como ficaria o seu aplicativo.</p>
+  <a class="btn btn-wa" id="ctaFinal" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Chamar no WhatsApp (14) 99107-9747</a>
+  <div class="lista">
+    <h3><svg><use href="#i-link"/></svg>Compartilhar este portfólio</h3>
+    <div class="compartilhar" id="textoCompartilhar">Crio aplicativo personalizado para qualquer negócio, com a cara do cliente: nome, cores e ícone próprios, instala no celular pelo link. Veja os modelos por segmento: https://vanderlei3838.github.io/vanderlei-apps/ Chama no WhatsApp: https://wa.me/5514991079747</div>
+    <button class="btn btn-neon" id="btnCopiar" type="button"><svg><use href="#i-send"/></svg>Copiar texto para compartilhar</button>
+  </div>
+</section>
+
+<footer>
+  Vanderlei Apps · Claudio Vanderlei · Avaré/SP<br>
+  Aplicativos personalizados para qualquer segmento
+</footer>
+</div>
+
+<a class="wa-flutua" id="ctaFlutua" href="#" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<nav class="abas" aria-label="Seções">
+  <button type="button" data-alvo="sec-inicio" class="ativa"><svg><use href="#i-home"/></svg>Início</button>
+  <button type="button" data-alvo="sec-modelos"><svg><use href="#i-grid"/></svg>Modelos</button>
+  <button type="button" data-alvo="sec-como"><svg><use href="#i-steps"/></svg>Como funciona</button>
+  <button type="button" data-alvo="sec-preco"><svg><use href="#i-chat"/></svg>Orçamento</button>
+  <button type="button" data-alvo="sec-contato"><svg><use href="#i-chat"/></svg>Contato</button>
+</nav>
+
+<div class="detalhe" id="detalhe" role="dialog" aria-modal="true">
+  <div class="caixa">
+    <div id="detalheFone"></div>
+    <h2 id="detalheTitulo"></h2>
+    <p class="desc" id="detalheDesc"></p>
+    <div class="lista" style="margin:0 0 15px"><h3><svg><use href="#i-check"/></svg>O que esse aplicativo tem</h3><ul id="detalheLista"></ul></div>
+    <a class="btn btn-wa" id="detalheWa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Quero um assim</a>
+    <button class="fechar" id="detalheFechar" type="button">Voltar aos modelos</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+var WA = "5514991079747";
+function waLink(msg){ return "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg); }
+var MSG_GERAL = "Olá, Claudio! Vi o portfólio Vanderlei Apps e quero um aplicativo personalizado para o meu negócio. Pode me passar o orçamento?";
+["ctaHero","ctaPreco","ctaFinal","ctaFlutua"].forEach(function(id){
+  document.getElementById(id).href = waLink(MSG_GERAL);
+});
+
+var MODELOS = [
+ {id:"comercio", titulo:"Comércio, padaria e lanchonete", busca:"comercio padaria lanchonete loja mercado restaurante delivery cardapio",
+  nome:"Sua Loja", sub:"Cardápio e pedidos", cor1:"#ff9a1f", cor2:"#ff5e1f", cta:"Pedir no WhatsApp",
+  linhas:[["Pão francês","Saindo do forno"],["Bolo do dia","Novidade"],["Combo lanche + suco","Mais pedido"]],
+  desc:"Cardápio com fotos dos produtos, carrinho e pedido chegando organizado no seu WhatsApp.",
+  recursos:["Cardápio por categoria com foto","Carrinho com total automático","Pedido pronto no WhatsApp da loja","Entrega ou retirada, com horário","Promoções e produto do dia em destaque"]},
+ {id:"assistencia", titulo:"Assistência técnica", busca:"assistencia tecnica celular iphone conserto reparo ordem servico",
+  nome:"Sua Assistência", sub:"Ordens de serviço", cor1:"#00c2ff", cor2:"#2f7bff", cta:"Nova ordem de serviço",
+  linhas:[["OS 1042 · Tela","Em reparo"],["OS 1041 · Bateria","Pronto"],["OS 1040 · Conector","Aguardando peça"]],
+  desc:"Ordem de serviço completa: defeito, checklist de entrada, status, garantia e aviso de pronto no WhatsApp do cliente.",
+  recursos:["Ordem de serviço numerada com status","Checklist do aparelho na entrada","Orçamento peça + mão de obra","Aviso de aparelho pronto no WhatsApp","Controle de garantia e estoque de peças"]},
+ {id:"marcenaria", titulo:"Marcenaria e oficina", busca:"marcenaria oficina movel planejado orcamento medidas producao serralheria",
+  nome:"Sua Oficina", sub:"Orçamentos e produção", cor1:"#2f9bff", cor2:"#1450c8", cta:"Novo orçamento",
+  linhas:[["Cozinha planejada","Orçamento pronto"],["Guarda-roupa","Em produção"],["Painel de TV","Aprovado"]],
+  desc:"Orçamento com medidas e cálculo automático, pedidos por etapa de produção, clientes e financeiro.",
+  recursos:["Orçamento com medidas e cálculo por m²","Pedidos: corte, montagem, acabamento, entrega","Clientes com endereço e histórico","Agenda de visitas e instalações","Financeiro e estoque de materiais"]},
+ {id:"escola", titulo:"Escola e professores", busca:"escola professores infantil chamada agenda aluno crianca",
+  nome:"Sua Escola", sub:"Turmas e agenda", cor1:"#22e58a", cor2:"#0aa86b", cta:"Fazer chamada",
+  linhas:[["Turma Manhã","18 presentes"],["Agenda do dia","Enviada"],["Recado aos pais","Novo"]],
+  desc:"Chamada da turma, agenda diária de cada criança pronta para a família e recados, tudo no celular.",
+  recursos:["Chamada rápida por turma","Agenda diária por criança","Recado geral para as famílias","Planejamento de aulas","Envio organizado pelo WhatsApp"]},
+ {id:"entregas", titulo:"Moto táxi e entregas", busca:"moto taxi entregas corrida motorista delivery transporte",
+  nome:"Suas Entregas", sub:"Peça sua corrida", cor1:"#ffd21f", cor2:"#ff9a1f", cta:"Chamar agora",
+  linhas:[["Centro → Jardim Europa","Corrida aceita"],["Entrega mercado","A caminho"],["Motorista a caminho","4 min"]],
+  desc:"Cliente pede corrida ou entrega pelo aplicativo, e o motorista recebe o chamado no celular.",
+  recursos:["Corrida e entrega pelo aplicativo","Pedido de corrida e de entrega","Cadastro de motoristas com aprovação","Comissão e financeiro do dono","Aviso sonoro de nova corrida"]},
+ {id:"financas", titulo:"Finanças e prestador de serviço", busca:"financas prestador servico clientes agenda financeiro autonomo",
+  nome:"Seu Negócio", sub:"Clientes e financeiro", cor1:"#37e0a0", cor2:"#0d9b8a", cta:"Novo lançamento",
+  linhas:[["A receber no mês","Em dia"],["Cliente novo","Agendado"],["Saldo do mês","Positivo"]],
+  desc:"Clientes, agenda, contas a receber e financeiro completo para quem trabalha por conta própria.",
+  recursos:["Clientes com contato e histórico","Agenda de atendimentos","Entradas, despesas e a receber","Relatório do mês","Lembretes pelo WhatsApp"]},
+ {id:"beleza", titulo:"Beleza e barbearia", busca:"beleza barbearia salao agendamento manicure estetica",
+  nome:"Seu Salão", sub:"Agende seu horário", cor1:"#b18cff", cor2:"#6d4dff", cta:"Agendar horário",
+  linhas:[["Corte + barba","10h30 livre"],["Progressiva","14h00 livre"],["Manicure","16h30 livre"]],
+  desc:"Agendamento online com serviços e horários, clientes fiéis e lembrete automático do horário.",
+  recursos:["Agendamento por serviço e profissional","Tabela de serviços","Clientes com histórico","Lembrete de horário no WhatsApp","Financeiro do salão"]},
+ {id:"outro", titulo:"Outro segmento, sob medida", busca:"outro segmento sob medida qualquer negocio personalizado",
+  nome:"Seu Segmento", sub:"Feito para você", cor1:"#00d4ff", cor2:"#8b5cff", cta:"Pedir orçamento",
+  linhas:[["Seu nome aqui","Suas cores"],["Suas seções","Do seu jeito"],["Seu WhatsApp","Integrado"]],
+  desc:"Não achou seu segmento? Eu monto o aplicativo sob medida para o que o seu negócio faz.",
+  recursos:["Escopo montado com você","Nome, cores e ícone próprios","Seções do seu segmento","WhatsApp integrado","Suporte mensal com ajustes"]}
+];
+
+function foneHTML(m, grande){
+  var linhas = m.linhas.map(function(l){
+    return '<div class="linha"><span>' + l[0] + '</span><b>' + l[1] + '</b></div>';
+  }).join("");
+  return '<div class="fone' + (grande ? " grande" : "") + '" style="border-color:' + m.cor1 + ';box-shadow:0 0 18px ' + m.cor1 + '66">' +
+    '<div class="ilha"></div>' +
+    '<div class="appnome" style="color:' + m.cor1 + '">' + m.nome + '</div>' +
+    '<div class="appsub">' + m.sub + '</div>' + linhas +
+    '<div class="cta" style="background:linear-gradient(90deg,' + m.cor1 + ',' + m.cor2 + ')">' + m.cta + '</div></div>';
+}
+function semAcento(s){ return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+var grade = document.getElementById("gradeModelos");
+function renderModelos(filtro){
+  var f = semAcento(filtro || "");
+  var visiveis = MODELOS.filter(function(m){
+    return !f || semAcento(m.titulo + " " + m.busca).indexOf(f) >= 0;
+  });
+  grade.innerHTML = visiveis.map(function(m){
+    return '<button type="button" class="modelo" data-id="' + m.id + '">' + foneHTML(m, false) +
+      '<h3>' + m.titulo + '</h3><p>' + m.desc + '</p><span class="ver">Ver modelo ›</span></button>';
+  }).join("");
+  document.getElementById("semModelo").style.display = visiveis.length ? "none" : "block";
+  Array.prototype.forEach.call(grade.querySelectorAll(".modelo"), function(b){
+    b.addEventListener("click", function(){ abrirDetalhe(b.getAttribute("data-id")); });
+  });
+}
+renderModelos("");
+document.getElementById("busca").addEventListener("input", function(e){ renderModelos(e.target.value); });
+
+var detalhe = document.getElementById("detalhe");
+function abrirDetalhe(id){
+  var m = MODELOS.filter(function(x){ return x.id === id; })[0];
+  if(!m) return;
+  document.getElementById("detalheFone").innerHTML = foneHTML(m, true);
+  document.getElementById("detalheTitulo").textContent = m.titulo;
+  document.getElementById("detalheDesc").textContent = m.desc;
+  document.getElementById("detalheLista").innerHTML = m.recursos.map(function(r){ return "<li>" + r + "</li>"; }).join("");
+  document.getElementById("detalheWa").href = waLink("Olá, Claudio! Vi o modelo de " + m.titulo.toLowerCase() + " no portfólio Vanderlei Apps e quero um aplicativo assim para o meu negócio. Pode me passar o orçamento?");
+  detalhe.classList.add("aberto");
+  detalhe.scrollTop = 0;
+}
+function fecharDetalhe(){ detalhe.classList.remove("aberto"); }
+Array.prototype.forEach.call(document.querySelectorAll(".circulo"), function(b){
+  b.addEventListener("click", function(){ abrirDetalhe(b.getAttribute("data-modelo")); });
+});
+document.getElementById("detalheFechar").addEventListener("click", fecharDetalhe);
+detalhe.addEventListener("click", function(e){ if(e.target === detalhe) fecharDetalhe(); });
+
+Array.prototype.forEach.call(document.querySelectorAll("nav.abas button"), function(b){
+  b.addEventListener("click", function(){
+    Array.prototype.forEach.call(document.querySelectorAll("nav.abas button"), function(x){ x.classList.remove("ativa"); });
+    b.classList.add("ativa");
+    document.getElementById(b.getAttribute("data-alvo")).scrollIntoView({behavior:"smooth"});
+  });
+});
+
+function toast(msg){
+  var t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("mostra");
+  setTimeout(function(){ t.classList.remove("mostra"); }, 3200);
+}
+document.getElementById("btnCopiar").addEventListener("click", function(){
+  var texto = document.getElementById("textoCompartilhar").textContent.trim();
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(texto).then(function(){ toast("Texto copiado. É só colar e mandar."); },
+      function(){ toast("Segure o texto acima para copiar."); });
+  } else { toast("Segure o texto acima para copiar."); }
+});
+
+var promptInstalar = null;
+window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); promptInstalar = e; });
+window.addEventListener("appinstalled", function(){
+  document.getElementById("txtInstalar").textContent = "Aplicativo instalado";
+  toast("Vanderlei Apps instalado no seu celular.");
+});
+document.getElementById("btnInstalar").addEventListener("click", function(){
+  if(promptInstalar){
+    promptInstalar.prompt();
+    promptInstalar.userChoice.then(function(){ promptInstalar = null; });
+  } else {
+    toast("Use os três pontinhos do navegador: Instalar aplicativo.");
+    document.getElementById("ajudaInstalar").scrollIntoView({behavior:"smooth"});
+  }
+});
+if("serviceWorker" in navigator){
+  window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
+}
+</script>
+</body>
+</html>
