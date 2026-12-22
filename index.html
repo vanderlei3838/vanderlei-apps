@@ -191,8 +191,8 @@ nav.abas button.ativa{color:var(--cyan);text-shadow:0 0 12px rgba(0,212,255,.8)}
 
 <section class="bloco" id="sec-modelos">
   <h2><svg><use href="#i-grid"/></svg>Modelos por segmento</h2>
-  <p class="lead">Prévias de demonstração. O seu é feito com seu nome, suas cores e o que o seu negócio precisa. Toque num modelo para ver maior.</p>
-  <input class="busca" id="busca" type="search" placeholder="Buscar segmento: padaria, oficina, escola..." aria-label="Buscar segmento">
+  <p class="lead">17 modelos guardados no portfólio, um para cada tipo de aplicativo já feito. O seu é feito com seu nome, suas cores e o que o seu negócio precisa. Toque num modelo para ver maior.</p>
+  <input class="busca" id="busca" type="search" placeholder="Buscar segmento: padaria, academia, saúde, entregas..." aria-label="Buscar segmento">
   <div class="modelos" id="gradeModelos"></div>
   <p class="lead" id="semModelo" style="display:none;margin-top:14px">Não achou seu segmento? Eu faço sob medida para qualquer um. Chama no WhatsApp e me conta o que você precisa.</p>
 </section>
@@ -248,7 +248,7 @@ nav.abas button.ativa{color:var(--cyan);text-shadow:0 0 12px rgba(0,212,255,.8)}
   <details><summary>Os dados ficam onde?</summary><p>Os dados de gestão (clientes, pedidos, financeiro) ficam salvos no aparelho de quem usa o aplicativo, com opção de backup nos ajustes. Pedidos e orçamentos chegam organizados no seu WhatsApp.</p></details>
   <details><summary>Posso mudar nome e cores?</summary><p>Pode. O aplicativo nasce com a sua cara e os ajustes de nome, cores e textos são combinados comigo no suporte mensal.</p></details>
   <details><summary>Quanto tempo leva?</summary><p>O prazo é combinado no orçamento, conforme o tamanho do aplicativo do seu segmento. Você aprova vendo funcionando no seu celular antes da entrega final.</p></details>
-  <details><summary>Serve para o meu segmento?</summary><p>Serve. Comércio, assistência, oficina, escola, entregas, beleza, finanças e qualquer outro: o aplicativo é montado sob medida para o que o seu negócio faz.</p></details>
+  <details><summary>Serve para o meu segmento?</summary><p>Serve. Transporte, saúde, academia, entregas, padaria, segurança, coleta, lanchonete, dança, marcenaria, assistência, finanças, escola, órgão público, infantil e qualquer outro: o aplicativo é montado sob medida para o que o seu negócio faz.</p></details>
 </section>
 
 <section class="bloco" id="sec-contato">
@@ -300,46 +300,91 @@ var MSG_GERAL = "Olá, Claudio! Vi o portfólio Vanderlei Apps e quero um aplica
 });
 
 var MODELOS = [
- {id:"comercio", titulo:"Comércio, padaria e lanchonete", busca:"comercio padaria lanchonete loja mercado restaurante delivery cardapio",
-  nome:"Sua Loja", sub:"Cardápio e pedidos", cor1:"#ff9a1f", cor2:"#ff5e1f", cta:"Pedir no WhatsApp",
-  linhas:[["Pão francês","Saindo do forno"],["Bolo do dia","Novidade"],["Combo lanche + suco","Mais pedido"]],
-  desc:"Cardápio com fotos dos produtos, carrinho e pedido chegando organizado no seu WhatsApp.",
-  recursos:["Cardápio por categoria com foto","Carrinho com total automático","Pedido pronto no WhatsApp da loja","Entrega ou retirada, com horário","Promoções e produto do dia em destaque"]},
- {id:"assistencia", titulo:"Assistência técnica", busca:"assistencia tecnica celular iphone conserto reparo ordem servico",
-  nome:"Sua Assistência", sub:"Ordens de serviço", cor1:"#00c2ff", cor2:"#2f7bff", cta:"Nova ordem de serviço",
-  linhas:[["OS 1042 · Tela","Em reparo"],["OS 1041 · Bateria","Pronto"],["OS 1040 · Conector","Aguardando peça"]],
-  desc:"Ordem de serviço completa: defeito, checklist de entrada, status, garantia e aviso de pronto no WhatsApp do cliente.",
-  recursos:["Ordem de serviço numerada com status","Checklist do aparelho na entrada","Orçamento peça + mão de obra","Aviso de aparelho pronto no WhatsApp","Controle de garantia e estoque de peças"]},
+ {id:"mobilidade", titulo:"Transporte e mobilidade", busca:"transporte mobilidade moto taxi carro corrida passageiro motorista aplicativo",
+  nome:"Sua Mobilidade", sub:"Peça sua corrida", cor1:"#8b5cff", cor2:"#2f7bff", cta:"Chamar agora",
+  linhas:[["Moto","Motorista a caminho"],["Carro","Corrida aceita"],["Entrega","A caminho"]],
+  desc:"Passageiro pede moto, carro ou entrega pelo aplicativo, vê o preço antes e o motorista recebe o chamado.",
+  recursos:["Moto, carro e entrega no mesmo aplicativo","Preço mostrado antes de chamar","Cadastro de motoristas com aprovação","Comissão e financeiro do dono","Administração completa: clientes, agenda, financeiro, estoque e relatórios"]},
+ {id:"saude", titulo:"Saúde e enfermagem", busca:"saude enfermagem enfermeira clinica cuidado paciente hospital",
+  nome:"Sua Saúde", sub:"Cuidado com carinho", cor1:"#ff3b57", cor2:"#ff7a59", cta:"Falar no WhatsApp",
+  linhas:[["Serviços de cuidado","Toque para ver"],["Atendimento","Com carinho"],["Contato direto","WhatsApp"]],
+  desc:"Serviços de cuidado apresentados com a sua cara, contato direto no WhatsApp e Administração completa para organizar pacientes e agenda.",
+  recursos:["Serviços clicáveis com explicação de cada cuidado","Foto de perfil e capa personalizáveis","Administração com PIN que a dona cria","Pacientes, agenda, financeiro, estoque e relatórios","Botão direto para o WhatsApp"]},
+ {id:"treino", titulo:"Academia, treino e nutrição", busca:"academia treino nutricao dieta exercicio musculacao progresso aluno",
+  nome:"Seu Treino", sub:"Treino e dieta", cor1:"#ff3b57", cor2:"#ff9a1f", cta:"Treinei hoje!",
+  linhas:[["Treino de hoje","Pernas e glúteos"],["Nutrição","Refeições do dia"],["Progresso","Gráfico subindo"]],
+  desc:"Treinos de academia clicáveis, cronômetro de descanso, agenda para montar, dieta, água do dia e gráfico de progresso.",
+  recursos:["Treinos por grupo muscular com séries e repetições","Cronômetro de descanso com vibração","Agenda semanal editável","Nutrição: refeições, água e lista de compras","Progresso com peso, medidas e gráfico"]},
+ {id:"entregas", titulo:"Entregas e motoboy", busca:"entregas motoboy delivery coleta encomenda corrida moto taxi transporte",
+  nome:"Suas Entregas", sub:"Peça sua entrega", cor1:"#ffd21f", cor2:"#ff9a1f", cta:"Pedir entrega",
+  linhas:[["Coleta","Endereço confirmado"],["Entrega","A caminho"],["Pedido organizado","No WhatsApp"]],
+  desc:"Cliente pede a entrega pelo aplicativo e o pedido cai organizado no WhatsApp, com endereço de coleta e de entrega.",
+  recursos:["Pedido de entrega com coleta e destino","Pedido pronto e organizado no WhatsApp","Administração completa: clientes, pedidos, financeiro, estoque e relatórios","Caricatura e cores do entregador","Instalável pelo link no celular do cliente"]},
+ {id:"comercio", titulo:"Padaria, comércio e loja", busca:"comercio padaria loja mercado restaurante cardapio encomenda bolo",
+  nome:"Sua Loja", sub:"Cardápio e encomendas", cor1:"#ff9a1f", cor2:"#ff5e1f", cta:"Pedir no WhatsApp",
+  linhas:[["Pão francês","Saindo do forno"],["Bolo do dia","Novidade"],["Encomenda","Retirada agendada"]],
+  desc:"Cardápio com fotos reais dos produtos, encomenda pelo WhatsApp e Administração completa para a dona controlar tudo.",
+  recursos:["Cardápio por categoria com foto real","Encomenda pronta no WhatsApp da loja","Retirada agendada com horário","Administração visível com PIN da dona","Clientes, agenda, financeiro, estoque e relatórios"]},
+ {id:"seguranca-eletronica", titulo:"Segurança eletrônica", busca:"seguranca eletronica camera alarme cerca eletrica portao monitoramento cftv",
+  nome:"Sua Segurança", sub:"Proteção completa", cor1:"#ffe600", cor2:"#ffb300", cta:"Pedir orçamento",
+  linhas:[["Câmeras","Monitoramento"],["Alarme","Instalado"],["Portão","Automatizado"]],
+  desc:"Serviços de segurança eletrônica apresentados com impacto, orçamento pelo WhatsApp e gestão completa da empresa.",
+  recursos:["Serviços clicáveis: câmeras, alarme, cerca e portão","Orçamento e visita pelo WhatsApp","Mapa e contato da empresa","Administração completa com PIN","Clientes, agenda, financeiro, estoque e relatórios"]},
+ {id:"coleta", titulo:"Coleta e reciclagem", busca:"coleta reciclagem oleo usado meio ambiente sustentabilidade agendamento",
+  nome:"Sua Coleta", sub:"Agende a coleta", cor1:"#22e58a", cor2:"#0aa86b", cta:"Agendar coleta",
+  linhas:[["Coleta agendada","Na sua casa"],["Material recolhido","Destino certo"],["Troca","Benefício para você"]],
+  desc:"Cliente agenda a coleta pelo aplicativo, a empresa recebe organizado no WhatsApp e controla rotas e clientes.",
+  recursos:["Agendamento de coleta pelo aplicativo","Pedido organizado no WhatsApp","Clientes e endereços de coleta","Agenda de rotas","Financeiro, estoque e relatórios"]},
+ {id:"lanchonete", titulo:"Lanchonete e delivery", busca:"lanchonete lanche delivery combo cardapio restaurante comida pedido",
+  nome:"Sua Lanchonete", sub:"Cardápio e combos", cor1:"#ffb300", cor2:"#ff7a1f", cta:"Pedir no WhatsApp",
+  linhas:[["Combo casal","Mais pedido"],["Combo família","Para todo mundo"],["Pedido","Chegando no WhatsApp"]],
+  desc:"Cardápio com combos e fotos, pedido chegando organizado no WhatsApp e Administração completa da lanchonete.",
+  recursos:["Cardápio e combos com foto","Pedido pronto no WhatsApp","Horário de funcionamento em destaque","Administração completa com PIN","Clientes, pedidos, financeiro, estoque e relatórios"]},
+ {id:"danca", titulo:"Dança, aulas e projeto social", busca:"danca aulas projeto social passinho turma aluno evento cultura",
+  nome:"Sua Turma", sub:"Aulas e eventos", cor1:"#00d4ff", cor2:"#8b5cff", cta:"Quero participar",
+  linhas:[["Aula da semana","Turma aberta"],["Evento","Inscrições abertas"],["Novidade","Na tela inicial"]],
+  desc:"Aulas, eventos e novidades do projeto num aplicativo com a cara da turma, e gestão de alunos para a organizadora.",
+  recursos:["Aulas e eventos em destaque","Inscrição e contato pelo WhatsApp","Fotos e novidades do projeto","Alunos e presença","Agenda, financeiro e relatórios"]},
+ {id:"diario-motoqueiro", titulo:"Diário do motoqueiro", busca:"diario motoqueiro mototaxista corrida ganho despesa combustivel controle",
+  nome:"Seu Diário", sub:"Corridas e ganhos", cor1:"#2f7bff", cor2:"#00d4ff", cta:"Nova corrida",
+  linhas:[["Corrida de hoje","Registrada"],["Ganhos do dia","Somando"],["Despesa","Combustível"]],
+  desc:"O motoqueiro registra corridas, clientes, ganhos e despesas, e vê o resumo do dia e do mês no celular.",
+  recursos:["Registro de corridas e clientes","Ganhos e despesas do dia e do mês","Endereços de clientes salvos","Resumo e relatórios automáticos","Funciona instalado no celular"]},
  {id:"marcenaria", titulo:"Marcenaria e oficina", busca:"marcenaria oficina movel planejado orcamento medidas producao serralheria",
   nome:"Sua Oficina", sub:"Orçamentos e produção", cor1:"#2f9bff", cor2:"#1450c8", cta:"Novo orçamento",
   linhas:[["Cozinha planejada","Orçamento pronto"],["Guarda-roupa","Em produção"],["Painel de TV","Aprovado"]],
   desc:"Orçamento com medidas e cálculo automático, pedidos por etapa de produção, clientes e financeiro.",
-  recursos:["Orçamento com medidas e cálculo por m²","Pedidos: corte, montagem, acabamento, entrega","Clientes com endereço e histórico","Agenda de visitas e instalações","Financeiro e estoque de materiais"]},
- {id:"escola", titulo:"Escola e professores", busca:"escola professores infantil chamada agenda aluno crianca",
-  nome:"Sua Escola", sub:"Turmas e agenda", cor1:"#22e58a", cor2:"#0aa86b", cta:"Fazer chamada",
-  linhas:[["Turma Manhã","18 presentes"],["Agenda do dia","Enviada"],["Recado aos pais","Novo"]],
-  desc:"Chamada da turma, agenda diária de cada criança pronta para a família e recados, tudo no celular.",
-  recursos:["Chamada rápida por turma","Agenda diária por criança","Recado geral para as famílias","Planejamento de aulas","Envio organizado pelo WhatsApp"]},
- {id:"entregas", titulo:"Moto táxi e entregas", busca:"moto taxi entregas corrida motorista delivery transporte",
-  nome:"Suas Entregas", sub:"Peça sua corrida", cor1:"#ffd21f", cor2:"#ff9a1f", cta:"Chamar agora",
-  linhas:[["Centro → Jardim Europa","Corrida aceita"],["Entrega mercado","A caminho"],["Motorista a caminho","4 min"]],
-  desc:"Cliente pede corrida ou entrega pelo aplicativo, e o motorista recebe o chamado no celular.",
-  recursos:["Corrida e entrega pelo aplicativo","Pedido de corrida e de entrega","Cadastro de motoristas com aprovação","Comissão e financeiro do dono","Aviso sonoro de nova corrida"]},
- {id:"financas", titulo:"Finanças e prestador de serviço", busca:"financas prestador servico clientes agenda financeiro autonomo",
+  recursos:["Orçamento com medidas e cálculo automático","Pedidos: corte, montagem, acabamento, entrega","Clientes com endereço e histórico","Agenda de visitas e instalações","Administração completa: clientes, agenda, financeiro, estoque e relatórios"]},
+ {id:"assistencia", titulo:"Assistência técnica de celular", busca:"assistencia tecnica celular iphone conserto reparo ordem servico tela bateria",
+  nome:"Sua Assistência", sub:"Ordens de serviço", cor1:"#00c2ff", cor2:"#2f7bff", cta:"Nova ordem de serviço",
+  linhas:[["Ordem de serviço","Em reparo"],["Aparelho pronto","Cliente avisado"],["Garantia","Controlada"]],
+  desc:"Ordem de serviço completa: defeito, checklist de entrada, status, garantia e aviso de pronto no WhatsApp do cliente.",
+  recursos:["Ordem de serviço numerada com status","Checklist do aparelho na entrada","Orçamento de peça e mão de obra","Aviso de aparelho pronto no WhatsApp","Clientes, financeiro, estoque de peças e relatórios"]},
+ {id:"financas", titulo:"Finanças e prestador de serviço", busca:"financas prestador servico clientes agenda financeiro autonomo consultor",
   nome:"Seu Negócio", sub:"Clientes e financeiro", cor1:"#37e0a0", cor2:"#0d9b8a", cta:"Novo lançamento",
   linhas:[["A receber no mês","Em dia"],["Cliente novo","Agendado"],["Saldo do mês","Positivo"]],
   desc:"Clientes, agenda, contas a receber e financeiro completo para quem trabalha por conta própria.",
-  recursos:["Clientes com contato e histórico","Agenda de atendimentos","Entradas, despesas e a receber","Relatório do mês","Lembretes pelo WhatsApp"]},
- {id:"beleza", titulo:"Beleza e barbearia", busca:"beleza barbearia salao agendamento manicure estetica",
-  nome:"Seu Salão", sub:"Agende seu horário", cor1:"#b18cff", cor2:"#6d4dff", cta:"Agendar horário",
-  linhas:[["Corte + barba","10h30 livre"],["Progressiva","14h00 livre"],["Manicure","16h30 livre"]],
-  desc:"Agendamento online com serviços e horários, clientes fiéis e lembrete automático do horário.",
-  recursos:["Agendamento por serviço e profissional","Tabela de serviços","Clientes com histórico","Lembrete de horário no WhatsApp","Financeiro do salão"]},
- {id:"outro", titulo:"Outro segmento, sob medida", busca:"outro segmento sob medida qualquer negocio personalizado",
+  recursos:["Clientes com contato e histórico","Agenda de atendimentos","Entradas, despesas e a receber","Relatório do mês","Administração completa com PIN"]},
+ {id:"escola", titulo:"Escola e professores", busca:"escola professores infantil chamada agenda aluno crianca turma",
+  nome:"Sua Escola", sub:"Turmas e agenda", cor1:"#22e58a", cor2:"#0aa86b", cta:"Fazer chamada",
+  linhas:[["Turma da manhã","Chamada feita"],["Agenda do dia","Pronta para a família"],["Recado","Novo"]],
+  desc:"Chamada da turma, agenda diária de cada criança pronta para a família e planejamento de aulas, tudo no celular.",
+  recursos:["Chamada rápida por turma","Agenda diária por criança","Recado geral para as famílias","Planejamento de aulas","Envio organizado pelo WhatsApp"]},
+ {id:"seguranca-publica", titulo:"Segurança e órgão público", busca:"seguranca publica orgao publico denuncia ocorrencia mapa plantao prototipo",
+  nome:"Seu Órgão", sub:"Atendimento ao cidadão", cor1:"#2f7bff", cor2:"#0a2a6b", cta:"Registrar ocorrência",
+  linhas:[["Denúncia","Protocolo gerado"],["Mapa de ocorrências","Atualizado"],["Plantão","Equipe na rua"]],
+  desc:"Modelo de protótipo para órgão público: denúncias com protocolo, mapa de ocorrências e rotina de plantão organizada.",
+  recursos:["Denúncia com foto, bairro e protocolo","Mapa e contadores de ocorrências","Checklist de plantão e viatura","Registro de abordagens e histórico","Relatório de passagem de serviço"]},
+ {id:"infantil", titulo:"Aplicativo infantil e educação", busca:"infantil crianca educacao jogo atividade cor numero letra escola diversao",
+  nome:"Turminha", sub:"Aprender brincando", cor1:"#ff9a1f", cor2:"#22e58a", cta:"Vamos brincar!",
+  linhas:[["Cores","Aprendendo"],["Números","Contando"],["Histórias","Para ouvir"]],
+  desc:"Atividades coloridas com personagem animado e voz de apresentadora, para a criança aprender brincando.",
+  recursos:["Atividades de cores, números e letras","Personagem animado com voz","Jogos e histórias infantis","Área dos pais com PIN","Instalável pelo link"]},
+ {id:"outro", titulo:"Outro segmento, sob medida", busca:"outro segmento sob medida qualquer negocio personalizado beleza barbearia salao",
   nome:"Seu Segmento", sub:"Feito para você", cor1:"#00d4ff", cor2:"#8b5cff", cta:"Pedir orçamento",
   linhas:[["Seu nome aqui","Suas cores"],["Suas seções","Do seu jeito"],["Seu WhatsApp","Integrado"]],
   desc:"Não achou seu segmento? Eu monto o aplicativo sob medida para o que o seu negócio faz.",
-  recursos:["Escopo montado com você","Nome, cores e ícone próprios","Seções do seu segmento","WhatsApp integrado","Suporte mensal com ajustes"]}
+  recursos:["Escopo montado com você","Nome, cores e ícone próprios","Administração completa: clientes, agenda, financeiro, estoque e relatórios","WhatsApp integrado","Suporte e ajustes combinados"]}
 ];
 
 function foneHTML(m, grande){
